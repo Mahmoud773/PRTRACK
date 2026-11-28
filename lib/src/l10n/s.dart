@@ -10,6 +10,10 @@ class S {
   String get notifications => ar ? 'الإشعارات' : 'Notifications';
   String get settings => ar ? 'الإعدادات' : 'Settings';
   String get help => ar ? 'مساعدة' : 'Help';
+  String get enableWebPush => ar ? 'تفعيل إشعارات الويب' : 'Enable web notifications';
+  String get enableWebPushHint => ar
+      ? 'على آيفون: افتح من Safari ثم أضف للشاشة الرئيسية، ثم اضغط تفعيل الإشعارات.'
+      : 'On iPhone: open in Safari, add to the Home Screen, then tap enable notifications.';
   String get dashboard => ar ? 'اللوحة' : 'Dashboard';
   String get users => ar ? 'المستخدمون' : 'Users';
   String get fresh => ar ? 'جديد' : 'New';

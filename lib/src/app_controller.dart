@@ -14,6 +14,7 @@ import 'data/codec.dart';
 import 'domain/catalog.dart';
 import 'domain/models.dart';
 import 'domain/rules.dart';
+import 'web_vapid.dart';
 
 const kListLimit = 30;
 const kInboxLimit = 30;
@@ -795,12 +796,14 @@ class AppController extends ChangeNotifier {
     }
   }
 
+  Future<void> enablePush() => _saveToken();
+
   Future<void> _saveToken() async {
     final uid = staff?.uid;
-    if (uid == null || kIsWeb) return;
+    if (uid == null) return;
     final messaging = FirebaseMessaging.instance;
     await messaging.requestPermission(alert: true, badge: true, sound: true);
-    if (defaultTargetPlatform == TargetPlatform.iOS) {
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
       String? apns;
       for (var i = 0; i < 10 && apns == null; i++) {
         apns = await messaging.getAPNSToken();
@@ -808,7 +811,10 @@ class AppController extends ChangeNotifier {
       }
       if (apns == null) return;
     }
-    final token = await messaging.getToken();
+    if (kIsWeb && kWebPushVapidKey.isEmpty) return;
+    final token = kIsWeb
+        ? await messaging.getToken(vapidKey: kWebPushVapidKey)
+        : await messaging.getToken();
     if (token == null) return;
     await FirebaseFirestore.instance.collection('users').doc(uid).collection('tokens').doc(token).set({
       'token': token,

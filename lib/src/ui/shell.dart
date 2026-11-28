@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -2006,6 +2007,15 @@ class _SettingsPageState extends State<SettingsPage> {
         padding: const EdgeInsets.all(16),
         children: [
           _ProfileCard(staff: widget.controller.staff!, text: text),
+          if (kIsWeb) ...[
+            const SizedBox(height: 16),
+            Text(text.enableWebPushHint),
+            const SizedBox(height: 8),
+            OutlinedButton(
+              onPressed: () => widget.controller.enablePush(),
+              child: Text(text.enableWebPush),
+            ),
+          ],
           const SizedBox(height: 16),
           PasswordField(controller: _current, label: text.currentPassword, text: text),
           const SizedBox(height: 12),
